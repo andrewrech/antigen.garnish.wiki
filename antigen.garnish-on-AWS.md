@@ -1,5 +1,3 @@
-# antigen.garnish on AWS
-
 Recommended instructions for minimal installation of `antigen.garnish` onto a fresh AWS EC2 instance running Ubuntu Server 18.04 LTS (ami-0ac019f4fcb7cb7e6). This image has many of the necessary dependencies installed, including python (for MHCflurry).
 
 ## Bootstrap an AWS instance
