@@ -41,20 +41,45 @@ docker rm  $cID
 ```
 
 ### antigen.garnish: VCF level input
-Start container, move files on, execute wrapper script, and recover output
+Start container, install netMHC and configure
+
+move files on, execute wrapper script, and recover output
 ```sh
 # start up our container
 cID=$(docker run -it -d leeprichman/antigen_garnish /bin/bash)
+
+# if at any point you want to interact with the container
+# docker exec -it $cID bash
+
+# copy netMHC tars on, see README for links, change version names as appropriate
+netMHC="netMHC-4.0a.Linux.tar.gz"
+netMHCII="netMHCII-2.3.Linux.tar.gz"
+netMHCpan="netMHCIIpan-3.2.Linux.tar.gz"
+netMHCIIpan="netMHCpan-4.0a.Linux.tar.gz"
+
+docker cp $netMHC $cID:/$netMHC
+docker cp $netMHCII $cID:/$netMHCII
+docker cp $netMHCpan $cID:/$netMHCpan
+docker cp $netMHCIIpan $cID:/$netMHCIIpan
+
+# run the configuration script
+docker exec $cID config_netMHC.sh
 
 # set up and move our input files from working directory (change names as appropriate here)
 # one single sample, snpEff annotated vcf file at a time
 # for tumor allelic fraction to be properly recognized the vcf name must be the same as the vcf sample column
 # for many vcfs, the column names are "TUMOR", "NORMAL"
 # TUMOR.vcf, TUMOR_se.vcf, TUMOR.ann.vcf, and TUMOR.vcf.gz all work
-# MHC may be a .JSON file as from xHLA output or a 1 row csv or tsv named "*mhc.txt" formatted like:
+#
+# MHC may be a .JSON file as from xHLA output or a 2 row csv or tsv named "*mhc.txt"
+# or an Excel file formatted  with column names "sample_id" and "MHC" like so:
 #       sample_id     MHC
-#       mysample.vcf  "H-2-Kb H-2-Db H-2-IAb"
-# MHC must be a quoted space-separated string of MHC alleles in antigen.garnish format (see ?list_MHC)
+#       mysample.vcf  H-2-Kb H-2-Db H-2-IAb
+# Where the MHC alleles must be a quoted space-separated string in appropriate format (see ?list_MHC).
+# Generally for class I this is formatted like: HLA-A*02:01 HLA-B*07:02 or H-2-Kb H-2-Db.
+# Errors referring to "pepv" during runtime are often from malformed HLA alleles,
+# double check your input then try switching between Excel and .txt file input.
+#
 # optional RNA transcript level count matrix to be matched against (minimum tpm = 1), named "*counts*"
 # must contain a first column of Ensembl Transcript IDs, and a column named "tpm".
 VCFO="myvcf_se.vcf"
@@ -83,6 +108,25 @@ Start container, move files on, execute wrapper script, and recover output
 ```sh
 # start up our container
 cID=$(docker run -it -d leeprichman/antigen_garnish /bin/bash)
+
+# if at any point you want to interact with the container
+# docker exec -it $cID bash
+
+
+# copy netMHC tars on, see README for links, change version names as appropriate
+netMHC="netMHC-4.0a.Linux.tar.gz"
+netMHCII="netMHCII-2.3.Linux.tar.gz"
+netMHCpan="netMHCIIpan-3.2.Linux.tar.gz"
+netMHCIIpan="netMHCpan-4.0a.Linux.tar.gz"
+
+docker cp $netMHC $cID:/$netMHC
+docker cp $netMHCII $cID:/$netMHCII
+docker cp $netMHCpan $cID:/$netMHCpan
+docker cp $netMHCIIpan $cID:/$netMHCIIpan
+
+# run the configuration script
+docker exec $cID config_netMHC.sh
+
 
 # set up and move our input files from working directory (change names as appropriate here)
 # One or more input files with the pattern "docker_input" in the file name

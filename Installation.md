@@ -29,7 +29,8 @@ sudo apt-get install -y r-base \
  libxml2-dev \
  htop \
  libbz2-dev \
- liblzma-dev
+ liblzma-dev \
+ tcsh
 ```
 #### 3. run antigen.garnish install script
 This shell script, also available in the [github repository](https://github.com/immune-health/antigen.garnish/blob/master/inst/extdata/install.sh), wraps and installs the MHC prediction tools, additional R packages, including from [Bioconductor](https://www.bioconductor.org/), and downloads the antigen.garnish databases of human and murine transcript metadata, known immunogenic sequences, and self-sequences.
@@ -37,6 +38,8 @@ This shell script, also available in the [github repository](https://github.com/
 ```sh
 curl -fsSL http://get.rech.io/antigen.garnish.sh | sudo sh
 ```
+
+You will now need to download the tarballs for the netMHC suite of tools and move them to the antigen.garnish data directory. See [README](https://github.com/immune-health/antigen.garnish/blob/master/README.md).
 
 #### 4. test `antigen.garnish`
 You can now test antigen.garnish, run the below from the command line. Once this returns no failures, you may use antigen.garnish from R interactively or from the shell using Rscripts.
