@@ -1,9 +1,6 @@
 # Docker instructions.
 
-`antigen.garnish` can be non-interactively run using a public docker image in a local container. A large wrapper script takes vcf input, HLA table or JSON input, and generates all possible output types. Customizability is limited when running non-interactively. Only direct VCF input is supported in this mode. An additional docker image is available to annotate vcfs using [SnpEff](https://sourceforge.net/projects/snpeff/).
-
-## Install Docker
-Install [Docker](https://www.docker.com/get-started) and start the Docker daemon. Set appropriate memory limits and core usage for your machine in the Docker app and then open up a terminal (on Mac) or the Linux Virtual Machine command line in the Docker Windows GUI.
+`antigen.garnish` can be run using a docker image. The input is vcf(s) and HLA table / HLA JSON input. Only direct VCF input is supported non-interactively.
 
 ## Running antigen.garnish with Docker
 
